@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Laxmi &bull; With Love, Nikhil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Full-screen global confetti & sparkle overlay -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast notification for Easter eggs & saved actions -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- CURTAIN REVEAL INTRO -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-label="Open your New Year 2027 surprise">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="curtain-content">
+      <div class="invitation-card">
+        <div class="invitation-ornament">✦ &nbsp; SINCE MARCH 10, 2024 &nbsp; ✦</div>
+        <div class="invitation-photo-ring">
+          <img src="assets/laxmi-nikhil.jpg" alt="Laxmi and Nikhil smiling together" />
+        </div>
+        <p class="invitation-eyebrow">A secret New Year's gift crafted for</p>
+        <h1 class="invitation-title">Laxmi</h1>
+        <p class="invitation-sub">my favorite person &amp; future wife</p>
+        <div class="invitation-divider">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span></span>
+        </div>
+        <button id="openGiftBtn" class="wax-seal-btn" type="button">
+          <span class="seal-ring">
+            <span class="seal-core">L ♥ N</span>
+          </span>
+          <span class="seal-label">Break the Seal &amp; Enter 2027</span>
+        </button>
+        <p class="invitation-from">— from Nikhil, with endless love</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING NAVIGATION -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="nav-brand">
+      <span class="brand-name easter-name" data-person="Laxmi">Laxmi</span>
+      <span class="brand-heart" aria-hidden="true">♥</span>
+      <span class="brand-name easter-name" data-person="Nikhil">Nikhil</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#story">Us</a>
+      <a href="#months">12 Months</a>
+      <a href="#scratch">Vouchers</a>
+      <a href="#wheel">Date Wheel</a>
+      <a href="#lanterns">Lantern Sky</a>
+      <a href="#forever" class="nav-highlight">Forever Letter</a>
+    </nav>
+    <button id="navMenuToggle" class="nav-menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- FLOATING CELEBRATION CONTROLS -->
+  <div class="fab-dock" aria-label="Celebration controls">
+    <button id="soundToggleBtn" class="fab-btn" type="button" title="Toggle music box chime" aria-label="Toggle music box chime" aria-pressed="false">
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span class="fab-label">Music</span>
+    </button>
+    <button id="partyBurstBtn" class="fab-btn fab-burst" type="button" title="Burst confetti &amp; sparkles" aria-label="Burst confetti and sparkles">
+      <span class="fab-emoji" aria-hidden="true">🎉</span>
+      <span class="fab-label">Celebrate</span>
+    </button>
+  </div>
+
+  <!-- HERO: INTERACTIVE FIREWORKS + LIVE COUNTDOWN TO 2027 -->
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <canvas id="fireworksCanvas" aria-label="Interactive fireworks sky — click to launch fireworks"></canvas>
+
+      <!-- Hidden clickable shooting star Easter egg -->
+      <button id="shootingStarBtn" class="shooting-star" type="button" aria-label="Catch the secret shooting star" title="Catch me!">
+        <span class="star-head">★</span>
+        <span class="star-tail"></span>
+      </button>
+
+      <div class="hero-content">
+        <div class="hero-pill" id="heroPill">
+          <span class="pill-dot"></span>
+          <span id="heroPillText">Since March 10, 2024 &bull; Counting Down to 2027</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-small">Happy New Year</span>
+          <span class="hero-year-gradient">2027</span>
+          <span class="hero-names">
+            <span class="easter-name" data-person="Laxmi">Laxmi</span>, My Future Wife
+          </span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Every firework in this sky is a wish I made for us. Tap anywhere to paint the night, and scroll slowly — I hid a few surprises just for you.
+        </p>
+
+        <!-- Live Countdown -->
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="time-tile tile-pink">
+            <span class="time-value" id="cdDays">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-tile tile-gold">
+            <span class="time-value" id="cdHours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-tile tile-teal">
+            <span class="time-value" id="cdMinutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-tile tile-coral">
+            <span class="time-value" id="cdSeconds">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Midnight Banner (revealed at 00:00 or via sneak peek) -->
+        <div class="midnight-banner hidden" id="midnightBanner">
+          <span class="midnight-spark">✨</span>
+          <p><strong>Welcome to 2027, My Love!</strong> One step closer to calling you my wife forever.</p>
+          <span class="midnight-spark">✨</span>
+        </div>
+
+        <!-- Floating celebration balloons layer (activated at midnight / sneak peek) -->
+        <div class="hero-balloons" id="heroBalloons" aria-hidden="true"></div>
+
+        <div class="hero-actions">
+          <button id="midnightPeekBtn" class="btn btn-gold" type="button">
+            <span>🎆</span> Celebrate Midnight 2027
+          </button>
+          <a href="#story" class="btn btn-glass">
+            Explore Your Surprises <span>↓</span>
+          </a>
+        </div>
+
+        <p class="sky-hint">✨ Tip: Tap or click anywhere in the sky to launch heart &amp; starburst fireworks</p>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,40 C240,95 480,-5 720,45 C960,95 1200,5 1440,50 L1440,90 L0,90 Z" fill="#fff8f0"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- COLORFUL CELEBRATION MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HAPPY NEW YEAR 2027</span>
+        <span class="star">✦</span>
+        <span>LAXMI &amp; NIKHIL</span>
+        <span class="star">♥</span>
+        <span>SINCE MARCH 10, 2024</span>
+        <span class="star">✦</span>
+        <span>MY FUTURE WIFE</span>
+        <span class="star">♥</span>
+        <span>FOREVER STARTS WITH US</span>
+        <span class="star">✦</span>
+        <span>365 NEW MEMORIES</span>
+        <span class="star">♥</span>
+        <span>HAPPY NEW YEAR 2027</span>
+        <span class="star">✦</span>
+        <span>LAXMI &amp; NIKHIL</span>
+        <span class="star">♥</span>
+        <span>SINCE MARCH 10, 2024</span>
+        <span class="star">✦</span>
+        <span>MY FUTURE WIFE</span>
+        <span class="star">✦</span>
+        <span>FOREVER STARTS WITH US</span>
+        <span class="star">♥</span>
+        <span>365 NEW MEMORIES</span>
+        <span class="star">✦</span>
+        <span>ENDLESS LAUGHTER</span>
+        <span class="star">♥</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: OUR STORY & LOVE METER -->
+    <section id="story" class="section section-cream">
+      <div class="container story-grid">
+        <div class="story-art reveal">
+          <div class="arch-frame photo-frame">
+            <img
+              src="assets/laxmi-nikhil.jpg"
+              alt="Laxmi and Nikhil smiling together"
+              loading="lazy"
+            />
+          </div>
+          <div class="polaroid-badge">
+            <span class="handwritten">Mar 10, 2024 → Forever</span>
+            <span class="mini-sub">Since the day we proposed ♥</span>
+          </div>
+          <div class="float-sticker sticker-1" aria-hidden="true">💖</div>
+          <div class="float-sticker sticker-2" aria-hidden="true">✨</div>
+
+          <!-- Live "Together Since March 10, 2024" Counter -->
+          <div class="together-card" id="togetherCard">
+            <div class="together-top">
+              <span class="together-dot"></span>
+              <span class="together-kicker">Together Since March 10, 2024</span>
+            </div>
+            <div class="together-stats">
+              <div class="t-stat">
+                <strong id="togDays">0</strong>
+                <span>Days</span>
+              </div>
+              <div class="t-stat">
+                <strong id="togHours">00</strong>
+                <span>Hours</span>
+              </div>
+              <div class="t-stat">
+                <strong id="togMinutes">00</strong>
+                <span>Mins</span>
+              </div>
+              <div class="t-stat">
+                <strong id="togSeconds">00</strong>
+                <span>Secs</span>
+              </div>
+            </div>
+            <p class="together-sub" id="togBreakdown">Every single second with you is my favorite.</p>
+          </div>
+        </div>
+
+        <div class="story-copy reveal">
+          <span class="eyebrow eyebrow-pink">Since 10 March 2024</span>
+          <h2 class="section-title">
+            Every moment since March 10, 2024 has been magic.
+            <span class="title-accent">And 2027 is going to be our brightest chapter yet.</span>
+          </h2>
+          <p class="lead-text" id="introMessage">
+            Laxmi, from the day we proposed on <strong>10 March 2024</strong> to tonight welcoming <strong>2027</strong> side by side, you have filled my days with warmth, laughter, and the kind of love people spend lifetimes searching for. Tonight isn't just about turning a calendar page — it's about celebrating every day we've built together and the forever waiting for us.
+          </p>
+
+          <!-- Interactive Love Meter Surprise -->
+          <div class="love-meter-card">
+            <div class="meter-header">
+              <div>
+                <h3>Official Nikhil-to-Laxmi Love Meter</h3>
+                <p id="meterStatus">Click to calculate scientifically (results may break the meter).</p>
+              </div>
+              <div class="meter-readout" id="meterReadout">100%</div>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill" style="width: 28%;"></div>
+            </div>
+            <div class="meter-footer">
+              <button id="meterBtn" class="btn btn-pink" type="button">
+                Measure Again 💘
+              </button>
+              <span class="meter-note" id="meterNote">Level 1: Certified Obsessed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 12 WAX-SEALED ENVELOPES FOR 2027 -->
+    <section id="months" class="section section-blush">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-coral">Surprise #1 &bull; Open Anytime</span>
+          <h2 class="section-title">12 Sealed Promises for Our 12 Months</h2>
+          <p class="section-desc">
+            A colorful little envelope for every month of 2027. Break each seal to reveal a promise, memory, or surprise date waiting for you.
+          </p>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="envelopeCountText">0 of 12 surprises opened</span>
+              <span id="envelopeBonusHint">Open all 12 to unlock the Golden Bonus!</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" id="envelopeProgressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="envelopes-grid" id="envelopesGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <!-- Secret 13th Golden Envelope -->
+        <div class="bonus-envelope-wrap reveal">
+          <button id="bonusEnvelopeBtn" class="bonus-envelope locked-bonus" type="button">
+            <span class="bonus-shimmer" aria-hidden="true"></span>
+            <span class="bonus-icon" id="bonusIcon">🔒</span>
+            <div class="bonus-text">
+              <span class="bonus-kicker">Secret 13th Envelope</span>
+              <h3 id="bonusTitle">For Every Year After 2027</h3>
+              <p id="bonusDesc">Unlock by opening all 12 months above — or tap twice if curiosity wins!</p>
+            </div>
+            <span class="bonus-cta" id="bonusCta">Locked</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE GOLDEN SCRATCH-OFF CARDS -->
+    <section id="scratch" class="section section-mint">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-teal">Surprise #2 &bull; Scratch to Reveal</span>
+          <h2 class="section-title">Golden 2027 Love Vouchers</h2>
+          <p class="section-desc">
+            Use your finger or mouse to physically scratch off the shimmering gold foil. Redeemable anytime in 2027 — zero terms, zero expiry, 100% spoiling guaranteed.
+          </p>
+        </div>
+
+        <div class="scratch-grid" id="scratchGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <div class="scratch-helpers">
+          <button id="revealAllScratchBtn" class="link-btn" type="button">Reveal all vouchers</button>
+          <span aria-hidden="true">&bull;</span>
+          <button id="resetScratchBtn" class="link-btn" type="button">Put the gold foil back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SPIN THE 2027 DATE & FUN WHEEL -->
+    <section id="wheel" class="section section-marigold">
+      <div class="container wheel-grid">
+        <div class="wheel-visual reveal">
+          <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">▼</div>
+          <div class="wheel-frame">
+            <svg id="dateWheelSvg" viewBox="0 0 400 400" class="wheel-svg" role="img" aria-label="Colorful 2027 date idea spinning wheel"></svg>
+            <button id="wheelHubBtn" class="wheel-hub" type="button" aria-label="Spin the wheel">
+              <span>SPIN</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="wheel-info reveal">
+          <span class="eyebrow eyebrow-purple">Surprise #3 &bull; Play Together</span>
+          <h2 class="section-title">Spin Our First Date of 2027</h2>
+          <p class="section-desc left-align">
+            Can't decide what we should do first in the new year? Let fate (and this very colorful wheel) pick our adventure!
+          </p>
+
+          <div class="wheel-result-card" id="wheelResultCard">
+            <span class="result-badge" id="wheelResultBadge">Ready to Spin</span>
+            <h3 id="wheelResultTitle">Give it a swirl, Laxmi!</h3>
+            <p id="wheelResultDesc">Every single slice is a promise to make a new favorite memory together.</p>
+            <div class="wheel-actions">
+              <button id="spinWheelBtn" class="btn btn-purple" type="button">
+                🎡 Spin for Us
+              </button>
+              <button id="lockDateBtn" class="btn btn-outline-purple hidden" type="button">
+                Lock In This Date 💌
+              </button>
+            </div>
+          </div>
+
+          <div id="lockedDateBanner" class="locked-date-banner hidden">
+            <span class="locked-icon">🎟️</span>
+            <div>
+              <strong>Locked in for 2027!</strong>
+              <p id="lockedDateText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RELEASE A WISH LANTERN INTO THE SKY -->
+    <section id="lanterns" class="section section-night-sky">
+      <div class="lantern-sky-layer" id="lanternSkyLayer" aria-label="Floating wish lanterns">
+        <!-- Stars + floating wish lanterns injected by script.js -->
+      </div>
+
+      <div class="container lantern-content reveal">
+        <span class="eyebrow eyebrow-gold">Surprise #4 &bull; Make a Wish</span>
+        <h2 class="section-title light">Release a Wish Lantern into 2027</h2>
+        <p class="section-desc light">
+          Write a wish for us, for yourself, or for our future home. Watch it rise gently into the sky and stay glowing whenever you revisit this page.
+        </p>
+
+        <form id="lanternForm" class="lantern-form">
+          <div class="lantern-input-row">
+            <input
+              type="text"
+              id="lanternInput"
+              maxlength="90"
+              placeholder="Write your 2027 wish for us..."
+              aria-label="Your 2027 wish"
+              required
+            />
+            <button type="submit" class="btn btn-gold">
+              Release Lantern 🏮
+            </button>
+          </div>
+          <div class="lantern-extras">
+            <div class="wish-chips" aria-label="Quick wish ideas">
+              <button type="button" class="chip" data-wish="Laugh even louder every day together">Always laugh</button>
+              <button type="button" class="chip" data-wish="Travel somewhere magical in 2027">Big trip</button>
+              <button type="button" class="chip" data-wish="Step closer to our dream wedding">Dream wedding</button>
+              <button type="button" class="chip" data-wish="Endless peace, love & good health for us">Health &amp; peace</button>
+            </div>
+            <div class="lantern-colors" role="radiogroup" aria-label="Lantern color">
+              <button type="button" class="color-dot active" data-color="gold" style="--dot:#ffbe2e" aria-label="Marigold gold"></button>
+              <button type="button" class="color-dot" data-color="rose" style="--dot:#ff5c93" aria-label="Rose magenta"></button>
+              <button type="button" class="color-dot" data-color="peach" style="--dot:#ff8c5a" aria-label="Coral peach"></button>
+              <button type="button" class="color-dot" data-color="teal" style="--dot:#2de2c4" aria-label="Turquoise glow"></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONSTELLATION OF US -->
+    <section id="journey" class="section section-plum">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-pink-light">Our Story • Since 10 March 2024</span>
+          <h2 class="section-title light">The Constellation of Laxmi &amp; Nikhil</h2>
+          <p class="section-desc light">
+            Starting from the day we proposed on 10 March 2024 — four bright stars leading straight to forever.
+          </p>
+        </div>
+
+        <div class="constellation-grid">
+          <div class="constellation-line" aria-hidden="true"></div>
+          <article class="star-card reveal" style="--accent: #ff5c93;">
+            <span class="star-node">01</span>
+            <span class="star-tag">10 March 2024</span>
+            <h3>The Proposal</h3>
+            <p>The unforgettable day we said yes to each other — the exact moment our story turned into forever.</p>
+          </article>
+          <article class="star-card reveal" style="--accent: #ffbe2e;">
+            <span class="star-node">02</span>
+            <span class="star-tag">2024 → 2026</span>
+            <h3>1,000+ Days of Magic</h3>
+            <p>Every smile, cozy dinner, inside joke, festive memory, and warm hug that made us completely unbreakable.</p>
+          </article>
+          <article class="star-card reveal" style="--accent: #2de2c4;">
+            <span class="star-node">03</span>
+            <span class="star-tag">Tonight • 2027</span>
+            <h3>Our New Year Together</h3>
+            <p>Stepping into 2027 hand in hand and counting down to our 3rd proposal anniversary on March 10, 2027!</p>
+          </article>
+          <article class="star-card reveal" style="--accent: #ff8c5a;">
+            <span class="star-node">04</span>
+            <span class="star-tag">Forever Ahead</span>
+            <h3>My Future Wife</h3>
+            <p>From March 10, 2024 to every sunrise, dream home, and New Year's Eve for the rest of our lives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GRAND FINALE — VELVET KEEPSAKE BOX & FOREVER LETTER -->
+    <section id="forever" class="section section-finale">
+      <div class="finale-glow" aria-hidden="true"></div>
+      <div class="container finale-wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-gold">The Grand Surprise</span>
+          <h2 class="section-title light">One Last Box, Straight From My Heart</h2>
+          <p class="section-desc light">
+            Whenever you're ready, tap the velvet keepsake box to open your New Year 2027 letter.
+          </p>
+        </div>
+
+        <!-- 3D Interactive Velvet Keepsake Box -->
+        <div class="keepsake-stage reveal" id="keepsakeStage">
+          <button id="keepsakeBoxBtn" class="keepsake-box" type="button" aria-label="Open velvet keepsake box">
+            <div class="box-lid">
+              <div class="lid-ribbon-h"></div>
+              <div class="lid-ribbon-v"></div>
+              <div class="lid-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot">♥</span>
+              </div>
+            </div>
+            <div class="box-base">
+              <div class="base-ribbon-v"></div>
+              <div class="box-clasp">Open Me</div>
+              <!-- Sparkling Ring Jewel revealed when open -->
+              <div class="ring-display" aria-hidden="true">
+                <div class="ring-halo"></div>
+                <svg class="ring-svg" viewBox="0 0 100 100" width="84" height="84">
+                  <defs>
+                    <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff0a6" />
+                      <stop offset="50%" stop-color="#f5b700" />
+                      <stop offset="100%" stop-color="#c97a00" />
+                    </linearGradient>
+                    <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="45%" stop-color="#d7f9ff" />
+                      <stop offset="100%" stop-color="#ffb3d9" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="50" cy="60" r="24" fill="none" stroke="url(#ringGold)" stroke-width="7.5" />
+                  <polygon points="50,12 67,29 50,42 33,29" fill="url(#diamondGrad)" stroke="#fff" stroke-width="1.5" />
+                  <polygon points="50,12 58,29 50,42 42,29" fill="rgba(255,255,255,0.55)" />
+                  <path d="M22,22 L25,28 L31,31 L25,34 L22,40 L19,34 L13,31 L19,28 Z" fill="#fff2a8" />
+                  <path d="M78,16 L80,21 L85,23 L80,25 L78,30 L76,25 L71,23 L76,21 Z" fill="#ff9ac4" />
+                </svg>
+              </div>
+            </div>
+          </button>
+          <p class="keepsake-hint" id="keepsakeHint">Tap the velvet box to unlock Nikhil's letter ✨</p>
+        </div>
+
+        <!-- Unveiled Love Letter -->
+        <article class="love-letter hidden" id="loveLetter">
+          <div class="letter-stamp">Jan 1, 2027</div>
+          <p class="letter-salutation">My dearest Laxmi,</p>
+          <div id="letterBody" class="letter-body">
+            <!-- Populated from CONFIG in script.js -->
+          </div>
+          <div class="letter-signoff">
+            <span>Forever &amp; always yours,</span>
+            <strong class="handwritten-sig">Nikhil ♥</strong>
+          </div>
+
+          <div class="forever-question">
+            <h3>So tell me, future wife — will you hold my hand through 2027 &amp; every year after?</h3>
+            <div class="question-buttons">
+              <button id="yesForeverBtn" class="btn btn-gold btn-lg" type="button">
+                YES, Forever &amp; Always! 💍
+              </button>
+              <button id="playfulNoBtn" class="btn btn-outline-light" type="button">
+                Ask me again 💕
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Made with every beat of
+      <span class="easter-name footer-name" data-person="Nikhil">Nikhil</span>'s heart for
+      <span class="easter-name footer-name" data-person="Laxmi">Laxmi</span>
+    </p>
+    <p class="footer-sub">Happy New Year 2027 &bull; Here's to our forever &bull; Triple-tap our names for a secret ✨</p>
+  </footer>
+
+  <!-- MODAL: 12 MONTHS ENVELOPE LETTER -->
+  <div id="envelopeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalMonthTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="envelopeModal"></div>
+    <div class="modal-card modal-letter-card" id="envelopeModalCard">
+      <button class="modal-close" type="button" data-close-modal="envelopeModal" aria-label="Close letter">✕</button>
+      <div class="modal-month-badge" id="modalMonthBadge">January 2027</div>
+      <div class="modal-icon" id="modalMonthIcon">✨</div>
+      <h3 id="modalMonthTitle">Title</h3>
+      <p class="modal-message" id="modalMonthMessage"></p>
+      <div class="modal-date-idea">
+        <span>2027 Idea:</span>
+        <strong id="modalDateIdea"></strong>
+      </div>
+      <div class="modal-nav">
+        <button id="prevMonthBtn" class="btn btn-soft" type="button">← Previous</button>
+        <button id="nextMonthBtn" class="btn btn-pink" type="button">Next Month →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SECRET SHOOTING STAR / EASTER EGG -->
+  <div id="secretModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="secretModal"></div>
+    <div class="modal-card modal-secret-card">
+      <button class="modal-close" type="button" data-close-modal="secretModal" aria-label="Close secret note">✕</button>
+      <div class="secret-burst">🌠</div>
+      <span class="eyebrow eyebrow-gold" id="secretEyebrow">Secret Found!</span>
+      <h3 id="secretModalTitle">You Caught a Shooting Star!</h3>
+      <p id="secretModalBody"></p>
+      <button class="btn btn-gold" type="button" data-close-modal="secretModal">Keep This Wish ♥</button>
+    </div>
+  </div>
+
+  <!-- MODAL: FOREVER CERTIFICATE GRAND FINALE -->
+  <div id="certificateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="certTitle" hidden>
+    <div class="modal-backdrop" data-close-modal="certificateModal"></div>
+    <div class="modal-card modal-cert-card">
+      <button class="modal-close" type="button" data-close-modal="certificateModal" aria-label="Close certificate">✕</button>
+      <div class="cert-border">
+        <span class="cert-kicker">✦ Official New Year 2027 Keepsake ✦</span>
+        <h3 id="certTitle">Locked In Forever</h3>
+        <div class="cert-photo-wrap">
+          <img src="assets/laxmi-nikhil.jpg" alt="Laxmi and Nikhil" />
+        </div>
+        <div class="cert-names">Laxmi &amp; Nikhil</div>
+        <p class="cert-body">
+          This certifies that since proposing on <strong>March 10, 2024</strong>, <strong>Laxmi</strong> said <em>"Yes, Forever!"</em> to holding
+          <strong>Nikhil</strong>'s hand through every sunrise, laugh, adventure, and dream of 2027 and beyond.
+        </p>
+        <div class="cert-meta">
+          <div>
+            <span>Together Since</span>
+            <strong>10 Mar 2024</strong>
+          </div>
+          <div>
+            <span>Sealed For 2027</span>
+            <strong id="certTimestamp">2027</strong>
+          </div>
+        </div>
+        <div class="cert-seal">L ♥ N</div>
+        <div class="cert-actions">
+          <button id="certFireworksBtn" class="btn btn-gold" type="button">Launch More Fireworks 🎆</button>
+          <button class="btn btn-soft" type="button" data-close-modal="certificateModal">Back to Our Page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-2-1 MIDNIGHT FLASH COUNTDOWN -->
+  <div id="finalCountFlash" class="final-count-flash" hidden aria-live="assertive">
+    <span id="finalCountNumber">3</span>
+  </div>
+
+  <!-- GRAND MIDNIGHT 2027 CELEBRATION STAGE -->
+  <div id="celebrationModal" class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="celebTitle" hidden>
+    <div class="celeb-backdrop"></div>
+    <div class="celeb-balloons" id="celebBalloons" aria-hidden="true"></div>
+    <div class="celeb-bubbles" id="celebBubbles" aria-hidden="true"></div>
+    <div class="celeb-stage">
+      <button class="celeb-close" type="button" id="closeCelebrationBtn" aria-label="Close celebration">✕</button>
+      <div class="celeb-kicker">🎉 &nbsp; IT'S OFFICIALLY 2027 &nbsp; 🎉</div>
+      <h2 id="celebTitle" class="celeb-title">Happy New Year 2027!</h2>
+
+      <div class="celeb-center">
+        <div class="celeb-photo-frame">
+          <img src="assets/laxmi-nikhil.jpg" alt="Laxmi and Nikhil celebrating 2027" />
+          <span class="celeb-photo-tag">Laxmi ♥ Nikhil</span>
+        </div>
+
+        <div class="champagne-wrap" aria-hidden="true">
+          <div class="glass glass-left">🥂</div>
+          <div class="toast-spark">✨</div>
+        </div>
+      </div>
+
+      <p class="celeb-message">
+        Cheers to us, my future wife! From our proposal on <strong>10 March 2024</strong> to stepping boldly into <strong>2027</strong> — I love you more with every single tick of the clock.
+      </p>
+
+      <div class="celeb-badges">
+        <div class="celeb-badge">
+          <strong id="celebDaysTogether">1,027+</strong>
+          <span>Days Together</span>
+        </div>
+        <div class="celeb-badge">
+          <strong>Mar 10, 2024</strong>
+          <span>The Day We Proposed</span>
+        </div>
+        <div class="celeb-badge">
+          <strong>Mar 10, 2027</strong>
+          <span>3rd Anniversary Soon!</span>
+        </div>
+      </div>
+
+      <div class="celeb-actions">
+        <button id="celebEncoreBtn" class="btn btn-gold btn-lg" type="button">Fireworks Encore! 🎆</button>
+        <button id="celebToastBtn" class="btn btn-pink btn-lg" type="button">Pop Champagne 🥂</button>
+        <button id="celebContinueBtn" class="btn btn-glass" type="button">Explore Your Surprises ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
